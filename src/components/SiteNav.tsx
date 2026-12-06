@@ -21,13 +21,9 @@ export default function SiteNav() {
 
   return (
     <header className={`site-nav${solid ? ' is-solid' : ''}`}>
-      <a href="#" className="site-nav__logo" aria-label="Mi casa, mi mar">
-        <LeafIcon />
-        <span>
-          MI CASA
-          <br />
-          <em>MI MAR</em>
-        </span>
+      {/* logo oficial, tal cual: va sobre una placa blanca para que se lea sobre la foto */}
+      <a href="#" className="site-nav__logo">
+        <img src="/brand/logo-mi-casa-mi-mar.png" alt="Mi casa, mi mar" width="390" height="401" />
       </a>
       <nav className="site-nav__links" aria-label={t('Secciones')}>
         <a href="#objetivo">{t('El objetivo')}</a>
@@ -40,20 +36,5 @@ export default function SiteNav() {
         <DonateButton variant="nav" />
       </div>
     </header>
-  );
-}
-
-function LeafIcon() {
-  return (
-    <svg viewBox="0 0 32 32" width="40" height="40" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="15" fill="#1fb5b0" />
-      <path
-        d="M22.5 8.5c-7 .3-12 4.3-12 10.4 0 1.5.4 2.8 1.1 3.8M22.5 8.5c.4 7.6-3.7 13.4-9.8 13.4-.9 0-1.6-.1-2.3-.4M22.5 8.5 11.6 22.7"
-        stroke="#fff"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

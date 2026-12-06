@@ -44,7 +44,10 @@ export default function Join() {
         </div>
 
         <footer className="foot" data-reveal>
-          <span>MI CASA, MI MAR · {t('Guardianes de Bayahibe')}</span>
+          <span className="foot__brand">
+            <img src="/brand/logo-brigada-ambiental.png" alt="Mi casa, mi mar · Brigada Ambiental" width="398" height="492" loading="lazy" />
+            {t('Guardianes de Bayahibe')}
+          </span>
           <span>{t('Aprendemos a cuidar. Salimos a proteger. Bayahibe nos necesita.')}</span>
         </footer>
       </div>

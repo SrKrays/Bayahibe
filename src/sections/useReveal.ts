@@ -21,7 +21,7 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
           y: reduced ? 0 : 40,
           duration: 1,
           ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 96%', once: true }, // 96%: también lo último de la página (pie)
         });
       });
 

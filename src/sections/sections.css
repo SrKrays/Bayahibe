@@ -603,6 +603,17 @@
   transform: translateX(8px);
 }
 
+.foot__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.foot__brand img {
+  height: 120px;
+  width: auto;
+  filter: brightness(0) invert(1); /* versión en negativo (mismo dibujo, en blanco) */
+  opacity: 0.9;
+}
 .foot {
   display: flex;
   flex-wrap: wrap;
@@ -612,7 +623,8 @@
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 13px;
-  opacity: 0.6;
+  align-items: center;
+  color: rgba(243, 233, 215, 0.65);
 }
 
 /* =========================== El objetivo =========================== */
