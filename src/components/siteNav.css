@@ -52,11 +52,15 @@
 .site-nav__logo img {
   display: block;
   width: auto;
-  height: clamp(64px, 6vw, 92px);
+  height: clamp(88px, 7.6vw, 118px);
   filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 .site-nav.is-solid .site-nav__logo img {
-  height: 62px;
+  height: 92px; /* al bajar sigue grande: el logo queda siempre visible */
+}
+.site-nav.is-solid {
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: 8px;
 }
 
 /* ---------- links: pastilla oscura para que se lean sobre cualquier fondo ---------- */
@@ -197,9 +201,11 @@
   }
 }
 @media (max-width: 520px) {
-  .site-nav__logo img,
+  .site-nav__logo img {
+    height: 74px;
+  }
   .site-nav.is-solid .site-nav__logo img {
-    height: 56px;
+    height: 66px;
   }
   .site-nav__actions {
     gap: 8px;
