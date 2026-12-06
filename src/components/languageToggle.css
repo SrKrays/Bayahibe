@@ -151,3 +151,11 @@
     transition: none;
   }
 }
+
+/* táctil: botones de 40 px de alto como mínimo */
+@media (pointer: coarse) {
+  .lang-toggle button {
+    min-width: 42px;
+    padding: 11px 10px;
+  }
+}

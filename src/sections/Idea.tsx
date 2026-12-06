@@ -110,6 +110,9 @@ export default function Idea() {
             </li>
           ))}
         </ul>
+        <p className="who-hint" aria-hidden="true">
+          {t('Desliza para ver más')} <span>→</span>
+        </p>
       </div>
     </section>
   );

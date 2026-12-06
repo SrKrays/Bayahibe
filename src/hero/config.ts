@@ -78,6 +78,8 @@ export const TEXTURE_SIZES = [
 export const PORTRAIT = {
   /** Centro del encuadre (0 = izquierda, 1 = derecha). El muelle está en ~0.55. */
   focus: 0.55,
+  /** Durante la limpieza (Acto 3 → 4), hacia dónde mira la cámara: el grupo de la vereda derecha. */
+  cleanupFocus: 0.77,
   /** Cuánto recorre la cámara hacia cada lado (fracción del ancho de la foto). */
   pan: 0.2,
   /** Segundos de una ida y vuelta completa. */

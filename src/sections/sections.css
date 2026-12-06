@@ -870,3 +870,261 @@
     position: static;
   }
 }
+
+/* =====================================================================
+   CELULAR (≤ 640 px): más compacto, menos scroll, mismo contenido
+   ===================================================================== */
+@media (max-width: 640px) {
+  .part {
+    padding: 72px 18px;
+  }
+  .part__title {
+    font-size: clamp(30px, 8.6vw, 38px);
+  }
+  .part__intro {
+    font-size: 16px;
+  }
+  .eyebrow {
+    margin-bottom: 18px;
+    font-size: 13px;
+    padding: 6px 16px 6px 6px;
+  }
+  .eyebrow__num {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .part__subtitle {
+    margin-top: 64px;
+  }
+
+  /* --- El objetivo: el ciclo pasa a una línea vertical con los pasos al costado --- */
+  .cycle {
+    margin-top: 36px;
+  }
+  /* la línea vertical vive dentro de la lista de pasos (no cruza "El resultado") */
+  .cycle__line {
+    display: none;
+  }
+  .cycle__steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    bottom: 32px;
+    left: 30px;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--turquoise), #7ff0e8);
+    opacity: 0.55;
+  }
+  .cycle__steps {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+  }
+  .cycle__step {
+    grid-template-columns: 68px 1fr;
+    column-gap: 16px;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+  }
+  .cycle__icon {
+    grid-row: span 2;
+    width: 64px;
+    height: 64px;
+    box-shadow: 0 0 0 5px rgba(31, 181, 176, 0.1);
+  }
+  .cycle__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .cycle__num {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  .cycle__step h3 {
+    margin: 0;
+    font-size: 20px;
+    align-self: end;
+  }
+  .cycle__step p {
+    max-width: none;
+    font-size: 14px;
+    align-self: start;
+  }
+  .cycle__loop {
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+  .cycle__result {
+    padding: 16px 18px;
+  }
+  .goals {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    row-gap: 10px;
+    margin-top: 44px;
+  }
+  .goals li {
+    padding: 16px;
+  }
+  .goals strong {
+    font-size: 34px;
+  }
+  .goals span {
+    font-size: 13px;
+  }
+
+  /* --- La idea --- */
+  .idea__grid {
+    margin-top: 28px;
+    gap: 24px;
+  }
+  .idea__quote > p {
+    font-size: 20px;
+  }
+
+  /* --- ¿Quiénes? : carrusel que se desliza con el dedo --- */
+  .who {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    grid-template-columns: none;
+    gap: 12px;
+    margin: 28px -18px 0;
+    padding: 0 18px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 18px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .who::-webkit-scrollbar {
+    display: none;
+  }
+  .who__card {
+    scroll-snap-align: start;
+    padding: 22px;
+  }
+  .who__card:hover {
+    transform: none;
+  }
+
+  /* --- Paso a paso --- */
+  .steps {
+    margin-top: 40px;
+  }
+  .steps__line {
+    left: 17px;
+  }
+  .step {
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding-bottom: 44px;
+  }
+  .step__dot {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .step__when {
+    margin-top: 6px;
+  }
+  .step__body h3 {
+    font-size: 23px;
+  }
+  .step__body > p {
+    font-size: 15px;
+  }
+  .step__items button,
+  .step__passport-link {
+    padding: 10px 14px; /* ≥ 40 px de alto para el dedo */
+    font-size: 13.5px;
+  }
+
+  /* --- Pasaporte --- */
+  .passport {
+    margin-top: 56px;
+    padding: 22px 16px;
+    border-radius: 22px;
+  }
+  .passport__book {
+    transform: none;
+    padding: 12px;
+  }
+  .passport__grid {
+    gap: 6px;
+  }
+  .passport__grid li {
+    padding: 8px 4px;
+  }
+  .passport__stamp {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+  .passport__grid small {
+    font-size: 10px;
+  }
+
+  .safety {
+    margin-top: 56px;
+    padding: 22px;
+  }
+
+  /* --- Súmate --- */
+  .join {
+    padding: 72px 18px calc(28px + env(safe-area-inset-bottom));
+  }
+  .join__card {
+    padding: 22px 22px 56px;
+  }
+  .join__donate .donate-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 64px;
+  }
+  .foot__brand img {
+    height: 96px;
+  }
+}
+
+/* pista "deslizá" del carrusel (sólo celular) */
+.who-hint {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7ff0e8;
+}
+.who-hint span {
+  animation: swipe 1.6s ease-in-out infinite;
+}
+@keyframes swipe {
+  50% {
+    transform: translateX(8px);
+  }
+}
+@keyframes run-y {
+  to {
+    top: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .who-hint span {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .who-hint {
+    display: flex;
+  }
+}

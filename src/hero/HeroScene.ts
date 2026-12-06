@@ -117,6 +117,7 @@ export class HeroScene {
   private motion: number;
   private skyDrift = 0;
   private panTime = 0;
+  private peopleFocus = 0;
   /** pixeles de pantalla por pixel de imagen (para escalar las aves igual en cualquier pantalla) */
   private coverScale = 1;
   private loaded = new Set<TexKey>();
@@ -349,6 +350,9 @@ export class HeroScene {
       this.panTime += dt * this.motion;
       const swing = Math.sin((this.panTime / PORTRAIT.panPeriod) * Math.PI * 2);
       focus = PORTRAIT.focus + swing * PORTRAIT.pan;
+      // mientras limpian, la cámara va hacia el grupo de voluntarios de la vereda derecha
+      this.peopleFocus += ((this.state.people > 0.01 ? 1 : 0) - this.peopleFocus) * Math.min(1, dt * 1.6);
+      focus = lerp(focus, PORTRAIT.cleanupFocus, this.peopleFocus);
     }
     u.uCover[2] = Math.min(1 - sx, Math.max(0, focus - sx / 2));
     u.uCover[3] = (1 - sy) / 2;

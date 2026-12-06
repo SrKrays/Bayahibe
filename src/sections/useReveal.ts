@@ -21,6 +21,7 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
           y: reduced ? 0 : 40,
           duration: 1,
           ease: 'power3.out',
+          clearProps: 'transform',
           scrollTrigger: { trigger: el, start: 'top 96%', once: true }, // 96%: también lo último de la página (pie)
         });
       });
@@ -32,6 +33,9 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
           duration: 0.9,
           ease: 'power3.out',
           stagger: 0.12,
+          // al terminar, el elemento vuelve a sus estilos CSS (evita que choque con
+          // transiciones propias, p. ej. el hover de las tarjetas, y quede corrido)
+          clearProps: 'transform',
           scrollTrigger: { trigger: group, start: 'top 82%', once: true },
         });
       });

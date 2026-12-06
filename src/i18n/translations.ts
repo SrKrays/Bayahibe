@@ -12,6 +12,8 @@ export const EN: Record<string, string> = {
   'Súmate': 'Join us',
   Colaborar: 'Donate',
   Cerrar: 'Close',
+  'Abrir menú': 'Open menu',
+  'Cerrar menú': 'Close menu',
 
   // ---------- hero ----------
   'Bayahibe, antes y después': 'Bayahibe, before and after',
@@ -78,6 +80,7 @@ export const EN: Record<string, string> = {
   Familia: 'Family',
   Barrio: 'Neighborhood',
   '¿Quiénes lo hacen posible?': 'Who makes it possible?',
+  'Desliza para ver más': 'Swipe to see more',
   'No es una iniciativa aislada. El programa propone unir a las instituciones que ya trabajan en el territorio con la fuerza de toda la comunidad.':
     'It’s not an isolated initiative. The program brings together the institutions already working in the area with the strength of the whole community.',
   Protagonistas: 'Leading role',

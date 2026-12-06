@@ -31,7 +31,13 @@ export default function Goal() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: '.cycle', start: 'top 75%', once: true } });
-      tl.fromTo('.cycle__line-fill', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' })
+      // en celular la línea es vertical
+      const vertical = window.matchMedia('(max-width: 640px)').matches;
+      tl.fromTo(
+        '.cycle__line-fill',
+        vertical ? { scaleY: 0 } : { scaleX: 0 },
+        { ...(vertical ? { scaleY: 1 } : { scaleX: 1 }), duration: 1.6, ease: 'power2.inOut' },
+      )
         .fromTo(
           '.cycle__step',
           { autoAlpha: 0, y: 30, scale: 0.92 },

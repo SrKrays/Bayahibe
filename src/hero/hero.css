@@ -397,3 +397,20 @@
     animation: none;
   }
 }
+
+/* táctil: puntos con área de toque de 40 px (el punto visible sigue chico) */
+@media (pointer: coarse) {
+  .hero__dots {
+    gap: 2px;
+  }
+  .hero__dots button {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* iPhone: que nada quede bajo la barra de inicio */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .hero__dots {
+    bottom: calc(clamp(24px, 4vh, 40px) + env(safe-area-inset-bottom));
+  }
+}
