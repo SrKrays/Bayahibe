@@ -4,6 +4,7 @@
  * La burbuja desaparece al usarlo o al cerrarla, y no vuelve a salir.
  */
 import { useEffect, useState } from 'react';
+import { logoLanded } from '../hero/logoLanding';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import './languageToggle.css';
 
@@ -30,11 +31,18 @@ export default function LanguageToggle() {
       /* ignorar */
     }
     if (seen) return;
-    // aparece cuando ya se leyó el logo y la intro empezó
-    const show = window.setTimeout(() => setShowHint(true), 1800);
-    // si no lo usan, se va solo (y no vuelve a molestar)
-    const hide = window.setTimeout(() => dismiss(), 16000);
+    // aparece cuando el logo ya aterrizó en la barra
+    let show = 0;
+    let hide = 0;
+    let alive = true;
+    logoLanded.then(() => {
+      if (!alive) return;
+      show = window.setTimeout(() => setShowHint(true), 1200);
+      // si no lo usan, se va solo (y no vuelve a molestar)
+      hide = window.setTimeout(() => dismiss(), 15400);
+    });
     return () => {
+      alive = false;
       window.clearTimeout(show);
       window.clearTimeout(hide);
     };

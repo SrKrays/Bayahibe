@@ -1,0 +1,94 @@
+/* ---------- apertura de telón: logo grande al centro → vuela a la barra ---------- */
+html.is-opening {
+  overflow: hidden; /* sin scroll mientras dura (≈ 3 s) */
+}
+/* el logo de la barra espera escondido: el que llega volando ocupa su lugar */
+html.is-opening .site-nav__logo {
+  opacity: 0;
+}
+
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* el telón: dos paños color arena que se abren hacia los costados */
+.opening__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%; /* se pisan un poco al centro: sin rendija */
+  background:
+    radial-gradient(120% 80% at 100% 50%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, #f6eedf, #efe3cc);
+  will-change: transform;
+}
+.opening__panel--l {
+  left: 0;
+}
+.opening__panel--r {
+  right: 0;
+  background:
+    radial-gradient(120% 80% at 0% 50%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, #f6eedf, #efe3cc);
+}
+/* al abrirse, cada paño muestra un borde con sombra (como la tela) */
+.opening__panel--l {
+  box-shadow: 18px 0 40px -10px rgba(11, 20, 22, 0);
+}
+.opening__panel--r {
+  box-shadow: -18px 0 40px -10px rgba(11, 20, 22, 0);
+}
+
+.opening__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+/* el logo original, tal cual: se dibuja grande y se achica al volar (nunca se estira) */
+.opening__logo {
+  display: block;
+  width: auto;
+  height: min(46vh, 62vw, 401px);
+  height: min(46svh, 62vw, 401px);
+  visibility: hidden; /* lo muestra la animación */
+  transform-origin: 50% 50%;
+}
+/* línea fina bajo el logo, como el borde del telón que está por abrirse */
+.opening__line {
+  position: absolute;
+  top: calc(50% + min(23vh, 31vw, 200px) + clamp(18px, 3vh, 32px));
+  left: 50%;
+  width: min(220px, 40vw);
+  height: 2px;
+  margin-left: max(-110px, -20vw);
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #4a4867, transparent);
+  opacity: 0.55;
+  transform: scaleX(0);
+}
+
+.opening__skip {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  padding: 8px 14px;
+  border: 1px solid rgba(74, 72, 103, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #4a4867;
+  font: 600 13px/1 inherit;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.opening__skip:hover,
+.opening__skip:focus-visible {
+  background: rgba(255, 255, 255, 0.75);
+}

@@ -10,6 +10,8 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import type { HeroScene } from './HeroScene';
 import { TIMING } from './config';
+import { LOGO_CENTER, LOGO_INK_RADIUS, LOGO_LETTERS, LOGO_SHELL, LOGO_VIEWBOX } from './logoPaths';
+import { landLogo } from './logoLanding';
 import { useLanguage } from '../i18n/LanguageContext';
 import './hero.css';
 
@@ -82,6 +84,22 @@ export default function Hero() {
               if (lapseEl) lapseEl.dataset.mode = mode;
             };
 
+            /** Distancia del logo dibujado (sin transformar) al logo de la barra. */
+            let flight: { x: number; y: number; scale: number } | null = null;
+            const logoFlight = () => {
+              if (flight) return flight;
+              const el = section.querySelector<HTMLElement>('.intro-logo')!;
+              const nav = document.querySelector<HTMLImageElement>('.site-nav__logo img');
+              const a = el.getBoundingClientRect();
+              if (!nav) return (flight = { x: 0, y: -a.top, scale: 0.3 });
+              const b = nav.getBoundingClientRect();
+              return (flight = {
+                x: b.left + b.width / 2 - (a.left + a.width / 2),
+                y: b.top + b.height / 2 - (a.top + a.height / 2),
+                scale: b.height / a.height,
+              });
+            };
+
             const T = TIMING.transition;
             const tl = gsap.timeline({ delay: TIMING.introDelay });
             tlRef.current = tl;
@@ -136,7 +154,46 @@ export default function Hero() {
               )
               .to({}, { duration: TIMING.introHold })
               .to('.intro', { autoAlpha: 0, y: -24, duration: 0.7, ease: 'power2.in' })
-              .to('.intro__shade', { autoAlpha: 0, duration: 0.9, ease: 'power1.inOut' }, '<')
+
+              // ================= ACTO 1b · el logo "Mi casa, mi mar" se dibuja =================
+              // misma animación que "Bayahibe": 1) se dibuja el contorno (el caracol crece
+              // del centro hacia afuera, después las letras)  2) la tinta revela el logo
+              // original  3) el contorno se va y queda el logo tal cual  4) vuela a la barra
+              .addLabel('logo')
+              .set('.intro-logo', { autoAlpha: 1, x: 0, y: 0, scale: 1 })
+              .set('.intro-logo__line', { autoAlpha: 1 })
+              .fromTo(
+                '.intro-logo__line--shell',
+                { strokeDashoffset: 1 },
+                { strokeDashoffset: 0, duration: 0.8, ease: 'power1.inOut', stagger: { amount: 1.2 } },
+                'logo',
+              )
+              .fromTo(
+                '.intro-logo__line--letter',
+                { strokeDashoffset: 1 },
+                { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut', stagger: 0.05 },
+                'logo+=0.8',
+              )
+              .fromTo(
+                '.intro-logo__ink',
+                { attr: { r: 0 } },
+                { attr: { r: LOGO_INK_RADIUS }, duration: 2.3, ease: 'power1.inOut' },
+                'logo+=0.7',
+              )
+              .to('.intro-logo__line', { autoAlpha: 0, duration: 0.6 }, '>-0.3')
+              .to({}, { duration: TIMING.logoHold })
+              // vuela al lugar exacto del logo de la barra (medido al despegar)
+              .to('.intro-logo', {
+                x: () => logoFlight().x,
+                y: () => logoFlight().y,
+                scale: () => logoFlight().scale,
+                duration: 1.05,
+                ease: 'power3.inOut',
+              })
+              .to('.intro__shade', { autoAlpha: 0, duration: 0.9, ease: 'power1.inOut' }, '<0.15')
+              // relevo suave con el logo de la barra (que está debajo de su sombra)
+              .call(landLogo)
+              .to('.intro-logo', { autoAlpha: 0, duration: 0.4, ease: 'none' })
 
               // ================= 1 → 2 · TIME-LAPSE DE DÍAS =================
               // pasan los días en segundos: noches, nubes corriendo y la basura
@@ -242,11 +299,19 @@ export default function Hero() {
       })
       .catch((err) => {
         console.warn('[Hero] WebGL no disponible, se usa imagen estática', err);
+        landLogo();
         if (!cancelled) setWebglFailed(true);
       });
 
+    // si bajan antes de que el logo aterrice, el de la barra aparece igual
+    const onScroll = () => window.scrollY > 60 && landLogo();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const fallback = window.setTimeout(landLogo, 20000);
+
     return () => {
       cancelled = true;
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(fallback);
       tlRef.current = null;
       ctx.revert();
       scene?.destroy();
@@ -267,6 +332,7 @@ export default function Hero() {
   const goTo = (n: Act) => {
     const tl = tlRef.current;
     if (!tl) return;
+    if (n > 1) landLogo(); // saltar no dispara los callbacks de la timeline
     setFinished(false);
     if (n === 1) tl.restart(true);
     else tl.seek(`act${n}`).play();
@@ -323,6 +389,47 @@ export default function Hero() {
             </span>
             <span className="intro__lead-line">{t('Un rincón del Caribe que vale la pena cuidar.')}</span>
           </p>
+        </div>
+
+        {/* ---------- Acto 1b: el logo se dibuja (el PNG original, sin tocar) ---------- */}
+        <div className="intro-logo" aria-hidden="true">
+          <svg className="intro-logo__svg" viewBox={`0 0 ${LOGO_VIEWBOX.w} ${LOGO_VIEWBOX.h}`}>
+            <defs>
+              {/* la tinta crece desde el centro del caracol, siguiendo el orden del dibujo */}
+              <radialGradient id="logoInkEdge">
+                <stop offset="0.82" stopColor="#fff" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0" />
+              </radialGradient>
+              <mask
+                id="logoInkMask"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={LOGO_VIEWBOX.w}
+                height={LOGO_VIEWBOX.h}
+              >
+                <circle
+                  className="intro-logo__ink"
+                  cx={LOGO_CENTER.x}
+                  cy={LOGO_CENTER.y}
+                  r="0"
+                  fill="url(#logoInkEdge)"
+                />
+              </mask>
+            </defs>
+            <image
+              href="/brand/logo-mi-casa-mi-mar.png"
+              width={LOGO_VIEWBOX.w}
+              height={LOGO_VIEWBOX.h}
+              mask="url(#logoInkMask)"
+            />
+            {LOGO_SHELL.map((d, i) => (
+              <path key={`s${i}`} className="intro-logo__line intro-logo__line--shell" pathLength={1} d={d} />
+            ))}
+            {LOGO_LETTERS.map((d, i) => (
+              <path key={`l${i}`} className="intro-logo__line intro-logo__line--letter" pathLength={1} d={d} />
+            ))}
+          </svg>
         </div>
 
         {/* ---------- Actos 2-4 ---------- */}

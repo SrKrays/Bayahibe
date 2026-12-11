@@ -33,5 +33,5 @@ html {
 
 /* la barra de arriba es fija: que los anclas (#idea, #programa…) no queden tapados */
 section[id] {
-  scroll-margin-top: 112px; /* alto de la barra con el logo */
+  scroll-margin-top: 118px; /* alto de la barra con el logo */
 }

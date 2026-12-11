@@ -11,7 +11,10 @@
   overflow: hidden;
   /* fallback mientras carga Pixi / si no hay WebGL */
   background: var(--ink) url('/textures/base-md.webp') center / cover no-repeat;
-  background-image: image-set(url('/textures/base-md.avif') type('image/avif'), url('/textures/base-md.webp') type('image/webp'));
+  background-image: image-set(
+    url('/textures/base-md.avif') type('image/avif'),
+    url('/textures/base-md.webp') type('image/webp')
+  );
   background-position: 55% center; /* en vertical, mismo encuadre que el canvas (muelle) */
 }
 
@@ -44,8 +47,12 @@
   z-index: 1;
   pointer-events: none;
   visibility: hidden;
-  background:
-    radial-gradient(ellipse 60% 55% at 22% 66%, rgba(4, 14, 18, 0.62), rgba(4, 14, 18, 0.25) 55%, transparent 80%);
+  background: radial-gradient(
+    ellipse 60% 55% at 22% 66%,
+    rgba(4, 14, 18, 0.62),
+    rgba(4, 14, 18, 0.25) 55%,
+    transparent 80%
+  );
 }
 
 .intro {
@@ -115,6 +122,36 @@
 }
 .intro__lead-line {
   display: block;
+}
+
+/* ---------- Logo "Mi casa, mi mar" dibujado (Acto 1b) ----------
+   El PNG original, sin tocar. Sobre la foto va en negativo (blanco),
+   con el mismo filtro que el logo de la barra: así aterriza sin saltos. */
+.intro-logo {
+  position: absolute;
+  z-index: 2;
+  left: clamp(16px, 5vw, 80px);
+  bottom: clamp(100px, 17vh, 190px);
+  visibility: hidden; /* lo muestra la timeline */
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.intro-logo__svg {
+  display: block;
+  width: auto;
+  height: min(44vh, 380px);
+  height: min(44svh, 380px);
+  aspect-ratio: 390 / 401;
+  overflow: visible;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+.intro-logo__line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
 /* ---------- Textos por acto ---------- */
@@ -385,6 +422,12 @@
   }
   .hero__scroll-hint {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-logo__svg {
+    height: min(36svh, 64vw);
   }
 }
 

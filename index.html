@@ -10,7 +10,16 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>Mi casa, mi mar · Guardianes de Bayahibe</title>
-    <meta name="description" content="Programa escolar de educación ambiental, reciclaje y protección del entorno de Bayahibe, República Dominicana." />
+    <meta
+      name="description"
+      content="Programa escolar de educación ambiental, reciclaje y protección del entorno de Bayahibe, República Dominicana."
+    />
+    <!-- El logo de la barra espera escondido: el del hero se dibuja y vuela hasta ahí.
+         Si se entra con un #ancla (ej. /#sumate) se muestra directo. -->
+    <script>
+      if (!location.hash) document.documentElement.classList.add('logo-pending');
+    </script>
+    <link rel="preload" as="image" href="/brand/logo-mi-casa-mi-mar.png" fetchpriority="high" />
     <!-- Preload de la foto de fondo (se ve mientras carga el JS) -->
     <link rel="preload" as="image" href="/textures/base-md.avif" type="image/avif" />
   </head>

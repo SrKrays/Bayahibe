@@ -21,13 +21,15 @@ export const GRADES: Record<1 | 2 | 3 | 4, Grade> = {
 /**
  * Secuencia automática (segundos). No depende del scroll.
  *
- *  [intro texto] ─► 1→2 ─► [lectura] ─► 2→3 ─► [lectura] ─► 3→4 ─► final
+ *  [intro texto] ─► [logo se dibuja → vuela a la barra] ─► 1→2 ─► [lectura] ─► 2→3 ─► [lectura] ─► 3→4 ─► final
  */
 export const TIMING = {
   /** Retardo antes de que aparezca el texto de introducción. */
   introDelay: 0.4,
   /** Tiempo que el texto de introducción queda en pantalla (después de animar). */
-  introHold: 2.8,
+  introHold: 2.4,
+  /** Tiempo que el logo "Mi casa, mi mar" queda en pantalla ya dibujado, antes de volar a la barra. */
+  logoHold: 1.1,
   /** Duración del time-lapse 1 → 2 (los "días" que pasan). */
   lapse: 2.4,
   /** Duración del time-lapse 2 → 3 (10 "años": 2026 → 2036). */
